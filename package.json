@@ -1,0 +1,16 @@
+{
+  "name": "bustrip-polinela",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistem Informasi Reservasi Bus untuk Kegiatan Field Trip Program Studi Berbasis Web dengan Arsitektur Multi-Tenant di Politeknik Negeri Lampung",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "db:generate": "npm --prefix backend run prisma:generate",
+    "db:migrate": "npm --prefix backend run prisma:migrate",
+    "db:seed": "npm --prefix backend run prisma:seed",
+    "test": "npm --prefix backend test"
+  }
+}

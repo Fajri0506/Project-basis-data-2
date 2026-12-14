@@ -1,0 +1,428 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum TenantStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  PRODI_ADMIN
+  TRANSPORT_MANAGER
+  DRIVER
+}
+
+enum BusStatus {
+  ACTIVE
+  MAINTENANCE
+  INACTIVE
+}
+
+enum DriverStatus {
+  AVAILABLE
+  ON_DUTY
+  OFF_DUTY
+  INACTIVE
+}
+
+enum ActivityType {
+  FIELD_TRIP
+  KUNJUNGAN_INDUSTRI
+  PRAKTIK_LAPANGAN
+  STUDI_BANDING
+  LAINNYA
+}
+
+enum ReservationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+  ON_TRIP
+  COMPLETED
+}
+
+enum ParticipantRole {
+  MAHASISWA
+  DOSEN_PEMBIMBING
+  TEKNISI
+  TAMU
+}
+
+enum MaintenanceType {
+  ROUTINE_SERVICE
+  REPAIR
+  INSPECTION
+  TIRE_BRAKE
+  OTHER
+}
+
+enum MaintenanceStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum TripStatus {
+  ASSIGNED
+  READY
+  DEPARTED
+  COMPLETED
+  ISSUE_REPORTED
+}
+
+enum NotificationType {
+  RESERVATION_CREATED
+  RESERVATION_APPROVED
+  RESERVATION_REJECTED
+  RESERVATION_CANCELLED
+  DRIVER_ASSIGNED
+  DEPARTURE_REMINDER
+  SCHEDULE_CHANGED
+  TRIP_COMPLETED
+  SYSTEM
+}
+
+model Department {
+  id            Int            @id @default(autoincrement())
+  code          String         @unique @db.VarChar(20)
+  name          String         @db.VarChar(150)
+  description   String?        @db.Text
+  isActive      Boolean        @default(true) @map("is_active")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  deletedAt     DateTime?      @map("deleted_at")
+
+  studyPrograms StudyProgram[]
+
+  @@index([isActive])
+  @@map("departments")
+}
+
+model StudyProgram {
+  id            Int        @id @default(autoincrement())
+  departmentId  Int        @map("department_id")
+  code          String     @unique @db.VarChar(20)
+  name          String     @db.VarChar(150)
+  degreeLevel   String     @map("degree_level") @db.VarChar(20)
+  accreditation String?    @db.VarChar(30)
+  isActive      Boolean    @default(true) @map("is_active")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+  deletedAt     DateTime?  @map("deleted_at")
+
+  department    Department @relation(fields: [departmentId], references: [id])
+  tenant        Tenant?
+
+  @@index([departmentId])
+  @@index([isActive])
+  @@map("study_programs")
+}
+
+model Tenant {
+  id                    Int                      @id @default(autoincrement())
+  studyProgramId        Int                      @unique @map("study_program_id")
+  code                  String                   @unique @db.VarChar(30)
+  name                  String                   @db.VarChar(150)
+  slug                  String                   @unique @db.VarChar(100)
+  contactEmail          String                   @map("contact_email") @db.VarChar(150)
+  contactPhone          String?                  @map("contact_phone") @db.VarChar(30)
+  address               String?                  @db.Text
+  status                TenantStatus             @default(ACTIVE)
+  maxActiveReservations Int                      @default(10) @map("max_active_reservations")
+  createdAt             DateTime                 @default(now()) @map("created_at")
+  updatedAt             DateTime                 @updatedAt @map("updated_at")
+  deletedAt             DateTime?                @map("deleted_at")
+
+  studyProgram          StudyProgram             @relation(fields: [studyProgramId], references: [id])
+  users                 User[]
+  reservations          Reservation[]
+  participants          ReservationParticipant[]
+  notifications         Notification[]
+  auditLogs             AuditLog[]
+
+  @@index([status])
+  @@map("tenants")
+}
+
+model User {
+  id                  Int                   @id @default(autoincrement())
+  tenantId            Int?                  @map("tenant_id")
+  role                UserRole
+  fullName            String                @map("full_name") @db.VarChar(150)
+  email               String                @unique @db.VarChar(150)
+  nipNim              String?               @map("nip_nim") @db.VarChar(50)
+  phone               String?               @db.VarChar(30)
+  passwordHash        String                @map("password_hash") @db.VarChar(255)
+  isActive            Boolean               @default(true) @map("is_active")
+  lastLoginAt         DateTime?             @map("last_login_at")
+  createdAt           DateTime              @default(now()) @map("created_at")
+  updatedAt           DateTime              @updatedAt @map("updated_at")
+  deletedAt           DateTime?             @map("deleted_at")
+
+  tenant              Tenant?               @relation(fields: [tenantId], references: [id])
+  driverProfile       Driver?
+  requestedReservations Reservation[]        @relation("RequesterReservations")
+  approvedReservations  Reservation[]        @relation("ApproverReservations")
+  assignedBuses       ReservationBus[]      @relation("AssignedByUser")
+  createdMaintenances MaintenanceSchedule[] @relation("MaintenanceCreator")
+  notifications       Notification[]
+  auditLogs           AuditLog[]
+  updatedSettings     SystemSetting[]
+
+  @@index([tenantId])
+  @@index([role])
+  @@index([isActive])
+  @@map("users")
+}
+
+model Bus {
+  id                   Int                   @id @default(autoincrement())
+  code                 String                @unique @db.VarChar(30)
+  plateNumber          String                @unique @map("plate_number") @db.VarChar(25)
+  name                 String                @db.VarChar(150)
+  brandModel           String                @map("brand_model") @db.VarChar(100)
+  capacity             Int
+  year                 Int
+  status               BusStatus             @default(ACTIVE)
+  photoUrl             String?               @map("photo_url") @db.VarChar(255)
+  facilities           Json?
+  lastOdometerKm       Int                   @default(0) @map("last_odometer_km")
+  notes                String?               @db.Text
+  createdAt            DateTime              @default(now()) @map("created_at")
+  updatedAt            DateTime              @updatedAt @map("updated_at")
+  deletedAt            DateTime?             @map("deleted_at")
+
+  preferredBy          Reservation[]         @relation("PreferredBus")
+  reservationBuses     ReservationBus[]
+  maintenanceSchedules MaintenanceSchedule[]
+  tripLogs             TripLog[]
+
+  @@index([status])
+  @@index([capacity])
+  @@map("buses")
+}
+
+model Driver {
+  id               Int              @id @default(autoincrement())
+  userId           Int              @unique @map("user_id")
+  employeeCode     String           @unique @map("employee_code") @db.VarChar(30)
+  licenseNumber    String           @unique @map("license_number") @db.VarChar(50)
+  licenseType      String           @map("license_type") @db.VarChar(20)
+  licenseExpiry    DateTime         @map("license_expiry")
+  status           DriverStatus     @default(AVAILABLE)
+  experienceYears  Int              @default(1) @map("experience_years")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+  deletedAt        DateTime?        @map("deleted_at")
+
+  user             User             @relation(fields: [userId], references: [id])
+  reservationBuses ReservationBus[]
+  tripLogs         TripLog[]
+
+  @@index([status])
+  @@map("drivers")
+}
+
+model Reservation {
+  id                    Int                      @id @default(autoincrement())
+  reservationCode       String                   @unique @map("reservation_code") @db.VarChar(40)
+  tenantId              Int                      @map("tenant_id")
+  requesterId           Int                      @map("requester_id")
+  preferredBusId        Int?                     @map("preferred_bus_id")
+  activityName          String                   @map("activity_name") @db.VarChar(200)
+  activityType          ActivityType             @map("activity_type")
+  picName               String                   @map("pic_name") @db.VarChar(150)
+  picPhone              String                   @map("pic_phone") @db.VarChar(30)
+  destination           String                   @db.VarChar(255)
+  departurePoint        String                   @map("departure_point") @db.VarChar(255)
+  departureTime         DateTime                 @map("departure_time")
+  returnTime            DateTime                 @map("return_time")
+  participantCount      Int                      @map("participant_count")
+  description           String?                  @db.Text
+  requestLetterUrl      String?                  @map("request_letter_url") @db.VarChar(255)
+  status                ReservationStatus        @default(PENDING)
+  approvedById          Int?                     @map("approved_by_id")
+  approvedAt            DateTime?                @map("approved_at")
+  rejectionReason       String?                  @map("rejection_reason") @db.Text
+  cancelledReason       String?                  @map("cancelled_reason") @db.Text
+  activityReportSummary String?                  @map("activity_report_summary") @db.Text
+  activityReportUrl     String?                  @map("activity_report_url") @db.VarChar(255)
+  createdAt             DateTime                 @default(now()) @map("created_at")
+  updatedAt             DateTime                 @updatedAt @map("updated_at")
+  deletedAt             DateTime?                @map("deleted_at")
+
+  tenant                Tenant                   @relation(fields: [tenantId], references: [id])
+  requester             User                     @relation("RequesterReservations", fields: [requesterId], references: [id])
+  preferredBus          Bus?                     @relation("PreferredBus", fields: [preferredBusId], references: [id])
+  approvedBy            User?                    @relation("ApproverReservations", fields: [approvedById], references: [id])
+  assignedBuses         ReservationBus[]
+  participants          ReservationParticipant[]
+  tripLogs              TripLog[]
+
+  @@index([tenantId, status])
+  @@index([departureTime, returnTime])
+  @@index([status])
+  @@map("reservations")
+}
+
+model ReservationBus {
+  id                Int         @id @default(autoincrement())
+  reservationId     Int         @map("reservation_id")
+  busId             Int         @map("bus_id")
+  driverId          Int         @map("driver_id")
+  assignedById      Int         @map("assigned_by_id")
+  effectiveStart    DateTime    @map("effective_start")
+  effectiveEnd      DateTime    @map("effective_end")
+  driverConfirmed   Boolean     @default(false) @map("driver_confirmed")
+  driverConfirmedAt DateTime?   @map("driver_confirmed_at")
+  checklistPassed   Boolean     @default(false) @map("checklist_passed")
+  checklistData     Json?       @map("checklist_data")
+  checklistNotes    String?     @map("checklist_notes") @db.Text
+  createdAt         DateTime    @default(now()) @map("created_at")
+  updatedAt         DateTime    @updatedAt @map("updated_at")
+
+  reservation       Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  bus               Bus         @relation(fields: [busId], references: [id])
+  driver            Driver      @relation(fields: [driverId], references: [id])
+  assignedBy        User        @relation("AssignedByUser", fields: [assignedById], references: [id])
+  tripLog           TripLog?
+
+  @@unique([reservationId, busId])
+  @@index([busId, effectiveStart, effectiveEnd])
+  @@index([driverId, effectiveStart, effectiveEnd])
+  @@map("reservation_buses")
+}
+
+model ReservationParticipant {
+  id               Int             @id @default(autoincrement())
+  tenantId         Int             @map("tenant_id")
+  reservationId    Int             @map("reservation_id")
+  fullName         String          @map("full_name") @db.VarChar(150)
+  identifierNumber String          @map("identifier_number") @db.VarChar(50)
+  participantRole  ParticipantRole @map("participant_role")
+  phone            String?         @db.VarChar(30)
+  notes            String?         @db.Text
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+
+  tenant           Tenant          @relation(fields: [tenantId], references: [id])
+  reservation      Reservation     @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, reservationId])
+  @@map("reservation_participants")
+}
+
+model MaintenanceSchedule {
+  id              Int               @id @default(autoincrement())
+  busId           Int               @map("bus_id")
+  title           String            @db.VarChar(150)
+  maintenanceType MaintenanceType   @map("maintenance_type")
+  description     String?           @db.Text
+  startTime       DateTime          @map("start_time")
+  endTime         DateTime          @map("end_time")
+  status          MaintenanceStatus @default(SCHEDULED)
+  cost            Decimal?          @db.Decimal(12, 2)
+  vendorName      String?           @map("vendor_name") @db.VarChar(150)
+  createdById     Int               @map("created_by_id")
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updatedAt       DateTime          @updatedAt @map("updated_at")
+
+  bus             Bus               @relation(fields: [busId], references: [id])
+  createdBy       User              @relation("MaintenanceCreator", fields: [createdById], references: [id])
+
+  @@index([busId, startTime, endTime, status])
+  @@map("maintenance_schedules")
+}
+
+model TripLog {
+  id               Int            @id @default(autoincrement())
+  reservationId    Int            @map("reservation_id")
+  reservationBusId Int            @unique @map("reservation_bus_id")
+  busId            Int            @map("bus_id")
+  driverId         Int            @map("driver_id")
+  status           TripStatus     @default(ASSIGNED)
+  departedAt       DateTime?      @map("departed_at")
+  arrivedAt        DateTime?      @map("arrived_at")
+  startOdometerKm  Int?           @map("start_odometer_km")
+  endOdometerKm    Int?           @map("end_odometer_km")
+  fuelLiters       Decimal?       @map("fuel_liters") @db.Decimal(8, 2)
+  incidentReport   String?        @map("incident_report") @db.Text
+  driverNotes      String?        @map("driver_notes") @db.Text
+  weatherCondition String?        @map("weather_condition") @db.VarChar(80)
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+
+  reservation      Reservation    @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  reservationBus   ReservationBus @relation(fields: [reservationBusId], references: [id], onDelete: Cascade)
+  bus              Bus            @relation(fields: [busId], references: [id])
+  driver           Driver         @relation(fields: [driverId], references: [id])
+
+  @@index([driverId, status])
+  @@index([busId, status])
+  @@map("trip_logs")
+}
+
+model Notification {
+  id          Int              @id @default(autoincrement())
+  userId      Int              @map("user_id")
+  tenantId    Int?             @map("tenant_id")
+  type        NotificationType
+  title       String           @db.VarChar(180)
+  message     String           @db.Text
+  referenceId String?          @map("reference_id") @db.VarChar(60)
+  isRead      Boolean          @default(false) @map("is_read")
+  readAt      DateTime?        @map("read_at")
+  createdAt   DateTime         @default(now()) @map("created_at")
+
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant      Tenant?          @relation(fields: [tenantId], references: [id])
+
+  @@index([userId, isRead])
+  @@index([tenantId])
+  @@map("notifications")
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  userId     Int?     @map("user_id")
+  tenantId   Int?     @map("tenant_id")
+  action     String   @db.VarChar(100)
+  entityType String   @map("entity_type") @db.VarChar(80)
+  entityId   String   @map("entity_id") @db.VarChar(80)
+  oldValues  Json?    @map("old_values")
+  newValues  Json?    @map("new_values")
+  ipAddress  String?  @map("ip_address") @db.VarChar(60)
+  userAgent  String?  @map("user_agent") @db.VarChar(255)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user       User?    @relation(fields: [userId], references: [id])
+  tenant     Tenant?  @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId, createdAt])
+  @@index([entityType, entityId])
+  @@map("audit_logs")
+}
+
+model SystemSetting {
+  id           Int      @id @default(autoincrement())
+  settingKey   String   @unique @map("setting_key") @db.VarChar(100)
+  settingValue String   @map("setting_value") @db.VarChar(255)
+  valueType    String   @map("value_type") @db.VarChar(30)
+  description  String?  @db.VarChar(255)
+  updatedById  Int?     @map("updated_by_id")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  updatedBy    User?    @relation(fields: [updatedById], references: [id])
+
+  @@map("system_settings")
+}
