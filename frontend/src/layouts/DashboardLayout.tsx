@@ -32,6 +32,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { api } from '../services/api';
 import { NotificationItem, UserRole } from '../types';
 import { formatDateOnly, formatDateTime, getRoleLabel } from '../utils/format';
+import { BrandLogo } from '../components/ui/BrandLogo';
 
 interface NavLinkItem {
   to: string;
@@ -50,6 +51,8 @@ const ROLE_MENUS: Record<UserRole, NavLinkItem[]> = {
     { to: '/super-admin/reservations', label: 'Seluruh Reservasi', icon: ListChecks },
     { to: '/super-admin/reports', label: 'Statistik & Laporan', icon: FileBarChart2 },
     { to: '/super-admin/audit-logs', label: 'Audit Log Sistem', icon: Activity },
+    { to: '/super-admin/enterprise', label: 'Pusat Enterprise & AI', icon: ShieldCheck },
+    { to: '/super-admin/security', label: 'Keamanan & Sesi', icon: UserCheck },
     { to: '/super-admin/settings', label: 'Pengaturan Aplikasi', icon: Settings },
   ],
   PRODI_ADMIN: [
@@ -60,6 +63,8 @@ const ROLE_MENUS: Record<UserRole, NavLinkItem[]> = {
     { to: '/prodi/participants', label: 'Daftar Peserta', icon: Users },
     { to: '/prodi/history', label: 'Riwayat Kegiatan', icon: History },
     { to: '/prodi/reports', label: 'Laporan Prodi', icon: FileBarChart2 },
+    { to: '/prodi/enterprise', label: 'Asisten AI & Analitik', icon: Activity },
+    { to: '/prodi/security', label: 'Keamanan & Sesi', icon: ShieldCheck },
     { to: '/prodi/profile', label: 'Profil Akun', icon: UserCircle },
   ],
   TRANSPORT_MANAGER: [
@@ -71,12 +76,15 @@ const ROLE_MENUS: Record<UserRole, NavLinkItem[]> = {
     { to: '/transport/maintenance', label: 'Jadwal Perawatan', icon: Wrench },
     { to: '/transport/trips', label: 'Monitoring Perjalanan', icon: Truck },
     { to: '/transport/reports', label: 'Laporan Armada', icon: FileBarChart2 },
+    { to: '/transport/enterprise', label: 'Pusat Enterprise & AI', icon: Activity },
+    { to: '/transport/security', label: 'Keamanan & Sesi', icon: ShieldCheck },
   ],
   DRIVER: [
     { to: '/driver', label: 'Dashboard Sopir', icon: LayoutDashboard, exact: true },
     { to: '/driver/assignments', label: 'Jadwal Tugas', icon: CalendarDays },
     { to: '/driver/checklist', label: 'Checklist Kendaraan', icon: ClipboardCheck },
     { to: '/driver/history', label: 'Riwayat Perjalanan', icon: History },
+    { to: '/driver/security', label: 'Keamanan & Sesi', icon: ShieldCheck },
     { to: '/driver/profile', label: 'Profil Sopir', icon: UserCircle },
   ],
 };
@@ -132,32 +140,30 @@ export function DashboardLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F7FA] flex">
+    <div className="min-h-screen bg-[#F4F7FC] flex">
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-[#0A1128]/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-[#06152E]/65 backdrop-blur-sm lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Dark Navy Sidebar (#0A1128) */}
+      {/* Polinela Institutional Deep Royal Navy Sidebar (#06152E -> #002855) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 bg-[#0A1128] text-slate-200 flex flex-col border-r border-white/10 transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 bg-gradient-to-b from-[#06152E] via-[#00224B] to-[#051229] text-slate-200 flex flex-col border-r border-amber-400/15 shadow-[12px_0_32px_-16px_rgba(6,21,46,0.55)] transition-transform duration-200 lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
-        style={{ width: '272px' }}
+        style={{ width: '278px' }}
       >
-        <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
-          <Link to="/" className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30">
-              <Bus className="w-5 h-5" />
-            </div>
+        <div className="h-[72px] px-5 flex items-center justify-between border-b border-white/[0.09] bg-[#041024]/50">
+          <Link to="/" className="flex items-center gap-3.5 group">
+            <BrandLogo size="md" variant="dark" />
             <div>
-              <span className="font-extrabold text-white text-sm block leading-tight tracking-tight">
+              <span className="font-extrabold text-white text-[15px] block leading-tight tracking-tight">
                 BusTrip Polinela
               </span>
-              <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-bold">
-                Multi-Tenant SaaS
+              <span className="text-[10px] uppercase tracking-[0.14em] text-amber-300 font-extrabold">
+                Politeknik Negeri Lampung
               </span>
             </div>
           </Link>
@@ -171,27 +177,30 @@ export function DashboardLayout() {
         </div>
 
         {user.tenant ? (
-          <div className="mx-4 mt-4 p-3.5 rounded-2xl bg-[#111C38] border border-emerald-500/30 shadow-inner">
+          <div className="mx-4 mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-[#00356B]/90 to-[#061A3A] border border-amber-400/30 shadow-lg shadow-black/20">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">
-                Tenant Workspace
+              <p className="text-[10px] uppercase tracking-[0.14em] text-amber-300 font-extrabold">
+                Workspace Prodi
               </p>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
+              </span>
             </div>
-            <p className="text-xs font-bold text-white mt-1 line-clamp-2 leading-relaxed">
+            <p className="text-xs font-bold text-white mt-1.5 line-clamp-2 leading-relaxed">
               {user.tenant.name}
             </p>
           </div>
         ) : (
-          <div className="mx-4 mt-4 p-3.5 rounded-2xl bg-[#111C38] border border-white/10">
-            <p className="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">
-              Scope Akses
+          <div className="mx-4 mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-[#00356B]/90 to-[#061A3A] border border-amber-400/25 shadow-lg shadow-black/20">
+            <p className="text-[10px] uppercase tracking-[0.14em] text-amber-300 font-extrabold">
+              Lingkup Otoritas
             </p>
-            <p className="text-xs font-bold text-white mt-1">{getRoleLabel(user.role)}</p>
+            <p className="text-xs font-bold text-white mt-1.5">{getRoleLabel(user.role)}</p>
           </div>
         )}
 
-        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        <nav className="flex-1 px-3.5 py-4 space-y-1 overflow-y-auto">
           {menus.map((item) => {
             const Icon = item.icon;
             const isActive = item.exact
@@ -203,17 +212,19 @@ export function DashboardLayout() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setSidebarOpen(false)}
-                className={`relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all ${
+                className={`group relative flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-[13px] font-semibold transition-all duration-150 ${
                   isActive
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 shadow-sm'
-                    : 'text-slate-400 hover:bg-white/[0.05] hover:text-white border border-transparent'
+                    ? 'bg-gradient-to-r from-[#0A6ED1]/35 via-[#0054A6]/20 to-transparent text-white border border-amber-400/35 shadow-sm'
+                    : 'text-slate-300/80 hover:bg-white/[0.06] hover:text-white border border-transparent'
                 }`}
               >
                 {isActive && (
-                  <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-emerald-400 shadow-[0_0_10px_#10b981]" />
+                  <span className="absolute left-0 top-2.5 bottom-2.5 w-1 rounded-r-full bg-amber-400 shadow-[0_0_12px_#f5b301]" />
                 )}
                 <Icon
-                  className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-400' : 'text-slate-400'}`}
+                  className={`w-[17px] h-[17px] shrink-0 transition-colors ${
+                    isActive ? 'text-amber-300' : 'text-slate-400 group-hover:text-amber-300'
+                  }`}
                 />
                 <span className="truncate">{item.label}</span>
               </Link>
@@ -221,9 +232,9 @@ export function DashboardLayout() {
           })}
         </nav>
 
-        <div className="p-4 border-t border-white/10 bg-[#070D1F]">
+        <div className="p-4 border-t border-white/[0.08] bg-[#040E21]/90">
           <div className="flex items-center gap-3 mb-3 px-1">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 flex items-center justify-center font-bold text-sm shrink-0">
+            <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-400/25 to-[#0054A6]/30 border border-amber-400/45 text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0 shadow-inner">
               {user.fullName.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
@@ -234,7 +245,7 @@ export function DashboardLayout() {
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-semibold border border-white/10 transition"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-white/[0.05] hover:bg-rose-600/90 text-slate-200 hover:text-white text-xs font-bold border border-white/10 hover:border-rose-500 transition-all"
           >
             <LogOut className="w-4 h-4" />
             Keluar Aplikasi
@@ -244,8 +255,8 @@ export function DashboardLayout() {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Crisp White Top Navbar */}
-        <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between shadow-[0_1px_2px_rgba(10,17,40,0.03)]">
+        {/* Frosted Glass Top Navbar */}
+        <header className="sticky top-0 z-30 h-[68px] glass-panel border-b border-slate-200/70 px-4 sm:px-7 flex items-center justify-between shadow-[0_4px_24px_-12px_rgba(10,17,40,0.08)]">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -254,12 +265,12 @@ export function DashboardLayout() {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="flex items-center gap-1.5 text-sm truncate">
-              <span className="hidden sm:inline font-semibold text-slate-400">
+            <div className="flex items-center gap-2 text-sm truncate">
+              <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg bg-slate-100 text-[11px] font-bold text-slate-600">
                 {getRoleLabel(user.role)}
               </span>
               <ChevronRight className="hidden sm:inline w-4 h-4 text-slate-300" />
-              <span className="font-extrabold text-[#0A1128] truncate">
+              <span className="font-extrabold text-[#0A1128] text-[15px] tracking-tight truncate">
                 {activeMenu?.label || 'Dashboard'}
               </span>
             </div>
@@ -335,16 +346,16 @@ export function DashboardLayout() {
               )}
             </div>
 
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="text-xs font-bold text-emerald-800">
-                {user.tenant ? user.tenant.code : 'GLOBAL ACCESS'}
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#EFF6FF] to-amber-50/70 border border-[#0054A6]/20 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-[#F5B301] ring-2 ring-[#0054A6]/20" />
+              <span className="text-xs font-extrabold text-[#00356B]">
+                {user.tenant ? user.tenant.code : 'POLINELA GLOBAL'}
               </span>
             </div>
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto animate-fadeIn">
           <Outlet />
         </main>
       </div>

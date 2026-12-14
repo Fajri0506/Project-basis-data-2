@@ -18,6 +18,8 @@ import { FeaturesPage } from './pages/public/FeaturesPage';
 import { GuidePage } from './pages/public/GuidePage';
 import { LoginPage } from './pages/public/LoginPage';
 import { RegisterPage } from './pages/public/RegisterPage';
+import { AccountSecurityPage } from './pages/enterprise/AccountSecurityPage';
+import { EnterpriseHubPage } from './pages/enterprise/EnterpriseHubPage';
 
 // Super Admin Pages
 import { SuperAdminDashboard } from './pages/super-admin/SuperAdminDashboard';
@@ -124,6 +126,8 @@ export default function App() {
                 <Route path="reservations" element={<AllReservationsPage />} />
                 <Route path="reports" element={<ReportsView title="Statistik & Laporan Global" />} />
                 <Route path="audit-logs" element={<AuditLogsPage />} />
+                <Route path="enterprise" element={<EnterpriseHubPage />} />
+                <Route path="security" element={<AccountSecurityPage />} />
                 <Route path="settings" element={<SettingsPage />} />
               </Route>
 
@@ -147,6 +151,8 @@ export default function App() {
                 <Route path="participants" element={<ProdiParticipantsPage />} />
                 <Route path="history" element={<ProdiHistoryPage />} />
                 <Route path="reports" element={<ReportsView title="Laporan Program Studi" />} />
+                <Route path="enterprise" element={<EnterpriseHubPage />} />
+                <Route path="security" element={<AccountSecurityPage />} />
                 <Route path="profile" element={<ProfilePage />} />
               </Route>
 
@@ -170,6 +176,8 @@ export default function App() {
                 <Route path="maintenance" element={<MaintenancePage />} />
                 <Route path="trips" element={<TripsMonitoringPage />} />
                 <Route path="reports" element={<ReportsView title="Laporan Penggunaan Armada" />} />
+                <Route path="enterprise" element={<EnterpriseHubPage />} />
+                <Route path="security" element={<AccountSecurityPage />} />
               </Route>
 
               {/* Sopir Routes */}
@@ -186,6 +194,7 @@ export default function App() {
                 <Route path="assignments/:id" element={<DriverTripDetailPage />} />
                 <Route path="checklist" element={<DriverChecklistPage />} />
                 <Route path="history" element={<DriverHistoryPage />} />
+                <Route path="security" element={<AccountSecurityPage />} />
                 <Route path="profile" element={<ProfilePage />} />
               </Route>
 

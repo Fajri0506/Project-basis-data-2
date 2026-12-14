@@ -19,7 +19,7 @@ export function FeaturesPage() {
     },
     {
       icon: ShieldAlert,
-      title: 'Anti Bentrok Jadwal & Row Locking',
+      title: 'Validasi Konflik Jadwal & Row Locking',
       desc: 'Menggunakan aturan irisan interval setengah terbuka dengan buffer waktu dan penguncian baris InnoDB (SELECT ... FOR UPDATE).',
     },
     {

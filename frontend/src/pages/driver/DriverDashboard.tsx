@@ -47,7 +47,7 @@ export function DriverDashboard() {
           </Link>
           <Link
             to="/driver/assignments"
-            className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0A1128] text-xs font-extrabold shadow-lg shadow-emerald-500/25 transition"
+            className="px-4 py-2.5 rounded-xl polinela-gold-btn text-xs font-extrabold transition"
           >
             Jadwal Tugas
           </Link>

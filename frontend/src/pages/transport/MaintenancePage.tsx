@@ -83,7 +83,7 @@ export function MaintenancePage() {
         <div>
           <h1 className="text-xl font-bold text-slate-900">Jadwal Perawatan Armada</h1>
           <p className="text-sm text-slate-500 mt-0.5">
-            Penjadwalan servis rutin dan perbaikan bus dengan validasi anti-bentrok terhadap
+            Penjadwalan servis rutin dan perbaikan bus dengan validasi konflik jadwal terhadap
             reservasi aktif.
           </p>
         </div>

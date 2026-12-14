@@ -27,6 +27,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { api, getApiErrorMessage } from '../../services/api';
 import { getRoleHomePath } from '../../utils/format';
 import { BusIllustration } from '../../components/ui/BusIllustration';
+import { BrandLogo } from '../../components/ui/BrandLogo';
 
 interface TenantOption {
   id: number;
@@ -155,12 +156,10 @@ export function RegisterPage() {
       <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 saas-card rounded-3xl shadow-2xl overflow-hidden">
         {/* Form Panel (White) */}
         <div className="lg:col-span-7 p-8 sm:p-12 bg-white flex flex-col justify-center">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center shadow-md shadow-emerald-600/20">
-              <Bus className="w-5 h-5" />
-            </div>
+          <div className="flex items-center gap-4 mb-6">
+            <BrandLogo size="lg" variant="light" />
             <div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-[#0A1128]">
+              <h1 className="text-2xl font-extrabold tracking-tight text-[#06152E]">
                 Daftar Akun Program Studi
               </h1>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -465,8 +464,8 @@ export function RegisterPage() {
           </div>
         </div>
 
-        {/* Right Info & Bus Showcase Panel (Dark Navy) */}
-        <div className="lg:col-span-5 bg-[#0A1128] text-white p-8 flex flex-col justify-between bg-grid-dark space-y-6">
+        {/* Right Info & Bus Showcase Panel (Polinela Royal Navy & Gold) */}
+        <div className="lg:col-span-5 polinela-panel-dark text-white p-8 flex flex-col justify-between space-y-6 border-l border-amber-400/20">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full emerald-pill text-[11px] font-bold uppercase tracking-wider mb-4">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -476,13 +475,13 @@ export function RegisterPage() {
             <h2 className="text-xl font-extrabold text-white leading-snug mb-3">
               Fasilitas Transportasi Resmi untuk Program Studi
             </h2>
-            <p className="text-xs text-slate-300 leading-relaxed mb-6">
-              Daftarkan akun program studi Anda untuk mengajukan armada bus kampus Polinela dengan jadwal terpusat dan anti-bentrok.
+            <p className="text-xs text-slate-200/90 leading-relaxed mb-6">
+              Daftarkan akun program studi Anda untuk mengajukan armada bus kampus Polinela dengan penjadwalan terpusat dan terintegrasi.
             </p>
 
             {/* Visual Bus Kampus */}
-            <div className="p-3 rounded-2xl bg-[#111C38]/90 border border-emerald-500/30 shadow-xl mb-6">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400 block mb-2 px-1">
+            <div className="p-3 rounded-2xl bg-[#071B3B]/90 border border-amber-400/30 shadow-xl mb-6">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-amber-300 block mb-2 px-1">
                 Armada Bus Kampus Polinela
               </span>
               <BusIllustration
@@ -499,20 +498,20 @@ export function RegisterPage() {
             <div className="space-y-3">
               {[
                 'Isolasi data peserta & surat permohonan aman khusus prodi Anda.',
-                'Deteksi ketersediaan armada bus & bebas bentrok secara real-time.',
+                'Deteksi ketersediaan armada bus & jadwal terintegrasi secara real-time.',
                 'Unduh bukti konfirmasi reservasi dan persetujuan pengelola.',
               ].map((text, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-200">
+                  <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                   <span>{text}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="pt-4 border-t border-white/10 text-xs text-slate-400 flex items-center justify-between">
+          <div className="pt-4 border-t border-white/10 text-xs text-slate-300 flex items-center justify-between">
             <span>Butuh bantuan akun?</span>
-            <Link to="/panduan" className="text-emerald-400 font-semibold hover:underline">
+            <Link to="/panduan" className="text-amber-300 font-semibold hover:underline">
               Panduan Sistem
             </Link>
           </div>

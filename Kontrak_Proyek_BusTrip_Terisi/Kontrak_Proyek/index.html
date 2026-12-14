@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Kontrak Proyek Pemrograman Basis Data · Perencana</title>
+  <link rel="stylesheet" href="assets/pa-standard.css">
+  <link rel="stylesheet" href="assets/pa-report.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Lewati navigasi dan menuju isi utama</a>
+<header class="site-header">
+  <div class="brand-logos">
+    <img src="assets/logo-pl.png" alt="Logo Politeknik Negeri Lampung">
+    <img src="assets/logo-sdgs.jpg" alt="Logo Sustainable Development Goals 4 dan 9">
+  </div>
+  <div class="header-copy">
+    <span class="eyebrow">POLITEKNIK NEGERI LAMPUNG · D3 MANAJEMEN INFORMATIKA</span>
+    <h1>Kontrak Proyek Pemrograman Basis Data</h1>
+    <p>Perencana rencana pengembangan dan perancangan web kelas enterprise · Minggu 10 sampai 16 · diisi oleh ketua dan anggota kelompok</p>
+    <span class="platform-chip">Pembelajaran Berbasis Proyek · Keluaran: Kontrak dan Timeline dalam PDF</span>
+  </div>
+  <div class="score" aria-live="polite"><strong id="progressText">0/10</strong><span>aturan kontrak terpenuhi</span></div>
+</header>
+
+<div class="app-shell">
+<nav class="tabs no-print" role="tablist" aria-label="Bagian perencana">
+  <div class="tab-group" role="presentation">Persiapan</div>
+  <button id="tabbtn-identitas" role="tab" aria-controls="identitas" aria-selected="true" tabindex="0" class="active"><span class="tab-number">1</span>Identitas</button>
+  <button id="tabbtn-rancangan" role="tab" aria-controls="rancangan" aria-selected="false" tabindex="-1"><span class="tab-number">2</span>Rancangan Web</button>
+  <div class="tab-group" role="presentation">Fitur web</div>
+  <button id="tabbtn-f-login" role="tab" aria-controls="f-login" aria-selected="false" tabindex="-1"><span class="tab-number">3</span>Login <span class="tab-count" id="cnt-login"></span></button>
+  <button id="tabbtn-f-hak" role="tab" aria-controls="f-hak" aria-selected="false" tabindex="-1"><span class="tab-number">4</span>Hak Akses <span class="tab-count" id="cnt-hak"></span></button>
+  <button id="tabbtn-f-master" role="tab" aria-controls="f-master" aria-selected="false" tabindex="-1"><span class="tab-number">5</span>Data Induk <span class="tab-count" id="cnt-master"></span></button>
+  <button id="tabbtn-f-transaksi" role="tab" aria-controls="f-transaksi" aria-selected="false" tabindex="-1"><span class="tab-number">6</span>Transaksi <span class="tab-count" id="cnt-transaksi"></span></button>
+  <button id="tabbtn-f-laporan" role="tab" aria-controls="f-laporan" aria-selected="false" tabindex="-1"><span class="tab-number">7</span>Laporan <span class="tab-count" id="cnt-laporan"></span></button>
+  <button id="tabbtn-f-audit" role="tab" aria-controls="f-audit" aria-selected="false" tabindex="-1"><span class="tab-number">8</span>Audit <span class="tab-count" id="cnt-audit"></span></button>
+  <button id="tabbtn-f-logika" role="tab" aria-controls="f-logika" aria-selected="false" tabindex="-1"><span class="tab-number">9</span>Logika Basis Data <span class="tab-count" id="cnt-logika"></span></button>
+  <button id="tabbtn-f-kinerja" role="tab" aria-controls="f-kinerja" aria-selected="false" tabindex="-1"><span class="tab-number">10</span>Kinerja <span class="tab-count" id="cnt-kinerja"></span></button>
+  <button id="tabbtn-f-ai" role="tab" aria-controls="f-ai" aria-selected="false" tabindex="-1"><span class="tab-number">11</span>Kecerdasan Buatan <span class="tab-count" id="cnt-ai"></span></button>
+  <button id="tabbtn-f-api" role="tab" aria-controls="f-api" aria-selected="false" tabindex="-1"><span class="tab-number">12</span>Layanan dan API <span class="tab-count" id="cnt-api"></span></button>
+  <button id="tabbtn-f-keamanan" role="tab" aria-controls="f-keamanan" aria-selected="false" tabindex="-1"><span class="tab-number">13</span>Keamanan <span class="tab-count" id="cnt-keamanan"></span></button>
+  <button id="tabbtn-f-pengalaman" role="tab" aria-controls="f-pengalaman" aria-selected="false" tabindex="-1"><span class="tab-number">14</span>Pengalaman <span class="tab-count" id="cnt-pengalaman"></span></button>
+  <button id="tabbtn-f-operasi" role="tab" aria-controls="f-operasi" aria-selected="false" tabindex="-1"><span class="tab-number">15</span>Operasional <span class="tab-count" id="cnt-operasi"></span></button>
+  <div class="tab-group" role="presentation">Rencana dan cetak</div>
+  <button id="tabbtn-timeline" role="tab" aria-controls="timeline" aria-selected="false" tabindex="-1"><span class="tab-number">16</span>Timeline</button>
+  <button id="tabbtn-ringkasan" role="tab" aria-controls="ringkasan" aria-selected="false" tabindex="-1"><span class="tab-number">17</span>Ringkasan</button>
+  <button id="tabbtn-kontrak" role="tab" aria-controls="rekap" aria-selected="false" tabindex="-1"><span class="tab-number">18</span>Kontrak dan Cetak</button>
+</nav>
+
+<main id="mainContent" tabindex="-1">
+  <section id="identitas" class="tab active" role="tabpanel" aria-labelledby="tabbtn-identitas">
+    <div class="panel">
+      <h2>Identitas Kelompok dan Tujuan Web</h2>
+      <div class="stop-box" role="note"><strong>Web kelas enterprise</strong> bukan sekadar halaman yang menyimpan data. Cirinya: banyak peran pengguna dengan hak berbeda, keamanan berlapis, jejak audit yang tidak bisa dipalsukan, proses bisnis yang melibatkan persetujuan, data besar yang tetap cepat, dan rencana pemulihan bila terjadi bencana. Seluruh fitur pada kontrak ini dirancang untuk melatih ciri-ciri itu.</div>
+      <p>Setiap tab fitur memuat semua fitur pada satu bagian web. <strong>Kelompok wajib mencentang minimal 85% fitur pada setiap tab</strong>, menunjuk penanggung jawab dan minggu pengerjaan, lalu menyusun timeline rinci. Hasil akhirnya adalah satu berkas PDF kontrak beserta timeline proyek.</p>
+      <div class="card">
+        <h3>Kelompok</h3>
+        <div class="identity-grid">
+          <label>Nama kelompok<input type="text" id="in-kelompok" data-bind="identitas.kelompok" placeholder="Contoh: Kelompok 3"></label>
+          <label>Kelas<input type="text" id="in-kelas" data-bind="identitas.kelas" placeholder="Contoh: MI 3A"></label>
+          <label>Dosen pengampu<input type="text" id="in-dosen" data-bind="identitas.dosen"></label>
+          <label>Versi kontrak<select id="in-versi" data-bind="identitas.versi"><option value="awal">Awal</option><option value="revisi">Revisi satu (hanya sekali dengan persetujuan dosen)</option></select></label>
+          <label>Tempat<input type="text" id="in-tempat" data-bind="identitas.tempat"></label>
+          <label>Tanggal pembuatan<input type="date" id="in-tanggal" data-bind="identitas.tanggal"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Ketua dan Anggota</h3>
+        <p class="muted">Ketua dan minimal satu anggota. Anggota kedua boleh dikosongkan bila kelompok hanya dua orang.</p>
+        <div class="identity-grid">
+          <label>Ketua: nama lengkap<input type="text" id="in-a0-nama" data-bind="identitas.anggota.0.nama"></label>
+          <label>Ketua: Nomor Induk Mahasiswa<input type="text" id="in-a0-nim" inputmode="numeric" data-bind="identitas.anggota.0.nim"></label>
+          <label>Anggota 1: nama lengkap<input type="text" id="in-a1-nama" data-bind="identitas.anggota.1.nama"></label>
+          <label>Anggota 1: Nomor Induk Mahasiswa<input type="text" id="in-a1-nim" inputmode="numeric" data-bind="identitas.anggota.1.nim"></label>
+          <label>Anggota 2 (opsional): nama lengkap<input type="text" id="in-a2-nama" data-bind="identitas.anggota.2.nama"></label>
+          <label>Anggota 2 (opsional): Nomor Induk Mahasiswa<input type="text" id="in-a2-nim" inputmode="numeric" data-bind="identitas.anggota.2.nim"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Web yang Dibangun</h3>
+        <label>Judul web<input type="text" id="in-judul" data-bind="identitas.judulWeb" placeholder="Contoh: Sistem Penjualan Buku Daring"></label>
+        <label>Pengguna web (siapa saja dan perannya)<input type="text" id="in-pengguna" data-bind="identitas.pengguna" placeholder="Contoh: pembeli, kasir, admin gudang, pemilik"></label>
+        <label>Deskripsi web (minimal 15 kata: apa web ini, untuk siapa, masalah apa yang diselesaikan)<textarea id="in-deskripsi" rows="4" maxlength="500"data-bind="identitas.deskripsiWeb"></textarea></label>
+        <label>Tujuan web<textarea id="in-tujuan" rows="3" maxlength="300"data-bind="identitas.tujuanWeb"></textarea></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="rancangan" class="tab" role="tabpanel" aria-labelledby="tabbtn-rancangan" hidden>
+    <div class="panel">
+      <h2>Rancangan Web</h2>
+      <p>Daftarkan halaman web dan rencana tabel basis datanya. Minimal 12 halaman dan 14 tabel agar sesuai dengan skala web kelas enterprise. Rancangan ini akan disempurnakan pada fitur skema di tab Data Induk.</p>
+      <h3>Halaman Web</h3>
+      <div id="rows-halaman" class="table-wrap"></div>
+      <div class="actions"><button type="button" id="add-halaman">Tambah halaman</button></div>
+      <h3>Rencana Tabel Basis Data</h3>
+      <div id="rows-tabel" class="table-wrap"></div>
+      <div class="actions"><button type="button" id="add-tabel">Tambah tabel</button></div>
+    </div>
+  </section>
+
+  <section id="f-login" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-login" hidden></section>
+  <section id="f-hak" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-hak" hidden></section>
+  <section id="f-master" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-master" hidden></section>
+  <section id="f-transaksi" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-transaksi" hidden></section>
+  <section id="f-laporan" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-laporan" hidden></section>
+  <section id="f-audit" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-audit" hidden></section>
+  <section id="f-logika" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-logika" hidden></section>
+  <section id="f-kinerja" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-kinerja" hidden></section>
+
+  <section id="f-ai" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-ai" hidden></section>
+  <section id="f-api" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-api" hidden></section>
+  <section id="f-keamanan" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-keamanan" hidden></section>
+  <section id="f-pengalaman" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-pengalaman" hidden></section>
+  <section id="f-operasi" class="tab" role="tabpanel" aria-labelledby="tabbtn-f-operasi" hidden></section>
+
+  <section id="timeline" class="tab" role="tabpanel" aria-labelledby="tabbtn-timeline" hidden></section>
+
+  <section id="ringkasan" class="tab" role="tabpanel" aria-labelledby="tabbtn-ringkasan" hidden>
+    <div class="panel">
+      <h2>Ringkasan dan Pemeriksaan Aturan Kontrak</h2>
+      <div id="sumKartu" class="stats"></div>
+      <h3>Fitur per Tab</h3>
+      <div class="table-wrap"><table class="report-table" id="sumTab"><caption class="sr-only">Jumlah fitur dicentang per tab</caption></table></div>
+      <h3>Beban Anggota</h3>
+      <div class="table-wrap"><table class="report-table" id="sumAnggota"><caption class="sr-only">Beban kerja tiap anggota</caption></table></div>
+      <h3>Beban per Minggu</h3>
+      <div class="table-wrap"><table class="report-table" id="sumMinggu"><caption class="sr-only">Beban kerja tiap minggu</caption></table></div>
+      <h3>Fitur Unggulan</h3>
+      <p>Pilih satu fitur kompleks yang akan dipertahankan paling dalam pada demonstrasi akhir.</p>
+      <label for="unggulanFitur">Fitur unggulan</label><select id="unggulanFitur"></select>
+      <label for="unggulanDeskripsi">Mengapa fitur ini dan bagaimana kelompok akan membuktikannya (minimal 20 kata)</label>
+      <textarea id="unggulanDeskripsi" rows="3" maxlength="400"></textarea>
+      <h3>Daftar Aturan Kontrak</h3>
+      <ul id="sumAturan" class="check-results"></ul>
+    </div>
+  </section>
+
+  <section id="rekap" class="tab" role="tabpanel" aria-labelledby="tabbtn-kontrak" hidden>
+    <div class="panel no-print">
+      <h2>Kontrak dan Cetak PDF</h2>
+      <p>PDF memuat identitas, rancangan web, rencana fitur tiap tab, <strong>timeline proyek beserta rencana mingguan rinci</strong>, pembagian beban, fitur unggulan, pernyataan komitmen dengan tanda tangan, dan lembar verifikasi dosen. Isian kosong tercetak sebagai "Belum diisi". Gunakan tombol cetak lalu pilih "Simpan sebagai PDF".</p>
+      <div class="callout"><label class="quiz-opt"><input type="checkbox" id="deklarasi"><span>Kami, ketua dan anggota kelompok, menyatakan sanggup membangun fitur yang tercantum, membuktikannya lewat uji penerimaan pada demonstrasi mingguan, dan menjawab pertanyaan individual pada demonstrasi akhir.</span></label></div>
+      <div id="statusKontrak" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="btnCetak">Cetak Draf PDF</button>
+        <button type="button" id="buildReport">Perbarui Pratinjau</button>
+        <button type="button" id="loadBustripDefault">Isi Ulang Data BusTrip Polinela</button>
+        <button type="button" id="backupData">Unduh Cadangan JSON</button>
+        <label class="btn-file-label">Pulihkan Cadangan JSON<input type="file" id="restoreData" accept=".json"></label>
+        <button type="button" class="danger" id="resetAll">Kosongkan Seluruh Isian</button>
+      </div>
+      <p class="muted">Pekerjaan tersimpan di peramban ini. Ketua dan anggota yang memakai komputer berbeda dapat bertukar berkas cadangan JSON.</p>
+    </div>
+    <div id="reportPages" class="report-document"></div>
+  </section>
+</main>
+</div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/rules.js"></script>
+<script src="assets/prefill.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

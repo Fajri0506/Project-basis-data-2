@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { ArrowRight, Bus, MapPin, Menu, PhoneCall, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { getRoleHomePath } from '../utils/format';
+import { BrandLogo } from '../components/ui/BrandLogo';
 
 export function PublicLayout() {
   const { user } = useAuth();
@@ -17,34 +18,34 @@ export function PublicLayout() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F7FA]">
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_2px_rgba(10,17,40,0.03)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center shadow-md shadow-emerald-600/25 group-hover:scale-105 transition">
-              <Bus className="w-5 h-5" />
-            </div>
+    <div className="min-h-screen flex flex-col bg-[#F4F7FC]">
+      <header className="sticky top-0 z-40 glass-panel border-b border-[#0054A6]/15 shadow-[0_4px_24px_-12px_rgba(6,21,46,0.1)]">
+        {/* Polinela Institutional Royal Blue & Gold Crest Top Strip */}
+        <div className="h-1 w-full bg-gradient-to-r from-[#06152E] via-[#0054A6] via-55% to-[#F5B301]" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-3.5 group">
+            <BrandLogo size="md" variant="light" />
             <div>
-              <span className="text-base font-extrabold tracking-tight text-[#0A1128] block leading-none">
+              <span className="text-[16px] font-extrabold tracking-tight text-[#06152E] block leading-none">
                 BusTrip Polinela
               </span>
-              <span className="text-[11px] font-semibold text-emerald-700">
-                Smart Academic Transport
+              <span className="text-[11px] font-bold text-[#0054A6] tracking-wide">
+                Politeknik Negeri Lampung
               </span>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70">
+          <nav className="hidden md:flex items-center gap-1 bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/80 shadow-inner">
             {navItems.map((item) => {
               const active = location.pathname === item.to;
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`px-4 py-1.5 rounded-xl text-xs font-bold transition ${
+                  className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all ${
                     active
-                      ? 'bg-white text-emerald-700 shadow-sm'
-                      : 'text-[#0A1128]/70 hover:text-[#0A1128]'
+                      ? 'bg-white text-[#0A1128] shadow-sm ring-1 ring-slate-900/5'
+                      : 'text-slate-600 hover:text-[#0A1128]'
                   }`}
                 >
                   {item.label}
@@ -57,7 +58,7 @@ export function PublicLayout() {
             {user ? (
               <Link
                 to={getRoleHomePath(user.role)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-md shadow-emerald-600/25 transition-all"
               >
                 Buka Dashboard
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -66,16 +67,16 @@ export function PublicLayout() {
               <>
                 <Link
                   to="/register"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-600/30 hover:bg-emerald-50 text-emerald-700 text-xs font-bold transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-300 hover:bg-emerald-50/50 text-[#0A1128] text-xs font-bold shadow-sm transition-all"
                 >
-                  Daftar
+                  Daftar Prodi
                 </Link>
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0A1128] hover:bg-[#162242] text-white text-xs font-bold shadow-sm transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-gradient-to-r from-[#0054A6] to-[#00356B] hover:from-[#0A6ED1] hover:to-[#004285] text-white text-xs font-bold shadow-md shadow-[#0054A6]/25 transition-all"
                 >
                   Masuk
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
                 </Link>
               </>
             )}
@@ -136,21 +137,26 @@ export function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="bg-[#0A1128] text-slate-300 border-t border-white/10">
+      <footer className="bg-gradient-to-b from-[#06152E] to-[#040E20] text-slate-300 border-t-2 border-amber-400/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <div className="flex items-center gap-2.5 text-white mb-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center">
-                <Bus className="w-4 h-4" />
+            <div className="flex items-center gap-3.5 text-white mb-3">
+              <BrandLogo size="md" variant="dark" />
+              <div>
+                <span className="font-extrabold text-base tracking-tight block leading-tight">
+                  BusTrip Polinela
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
+                  Politeknik Negeri Lampung
+                </span>
               </div>
-              <span className="font-bold text-base tracking-tight">BusTrip Polinela</span>
             </div>
-            <p className="text-xs leading-relaxed text-slate-400">
+            <p className="text-xs leading-relaxed text-slate-300/80">
               Sistem Informasi Reservasi Bus untuk Kegiatan Field Trip Program Studi Berbasis Web
               dengan Arsitektur Multi-Tenant di Politeknik Negeri Lampung.
             </p>
             <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full emerald-pill text-[11px] font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
               Sistem Operasional Aktif
             </div>
           </div>
@@ -165,7 +171,7 @@ export function PublicLayout() {
               </li>
               <li>
                 <Link to="/fitur" className="hover:text-emerald-400 transition">
-                  Fitur Utama & Anti Bentrok
+                  Fitur Utama & Validasi Jadwal
                 </Link>
               </li>
               <li>

@@ -17,7 +17,7 @@ export function GuidePage() {
     {
       num: '03',
       title: 'Verifikasi & Penetapan Armada oleh Pengelola',
-      desc: 'Pengelola Transportasi memeriksa pengajuan. Jika disetujui, pengelola menetapkan 1 atau lebih bus beserta sopir dengan validasi anti-bentrok transaksi database.',
+      desc: 'Pengelola Transportasi memeriksa pengajuan. Jika disetujui, pengelola menetapkan 1 atau lebih bus beserta sopir dengan validasi konflik jadwal berbasis transaksi database.',
     },
     {
       num: '04',
@@ -64,16 +64,16 @@ export function GuidePage() {
           ))}
         </div>
 
-        <div className="bg-[#0A1128] text-white rounded-3xl p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+        <div className="navy-hero-gradient text-white rounded-3xl p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
           <div>
-            <h3 className="font-bold text-lg">Siap Mengajukan Reservasi?</h3>
-            <p className="text-xs text-slate-400 mt-1">
+            <h3 className="font-bold text-lg text-white">Siap Mengajukan Reservasi?</h3>
+            <p className="text-xs text-slate-200 mt-1">
               Masuk ke portal menggunakan akun program studi atau peran operasional Anda.
             </p>
           </div>
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#0A1128] text-sm font-extrabold shrink-0 transition"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl polinela-gold-btn text-sm font-extrabold shrink-0 transition"
           >
             Login Sekarang
             <ArrowRight className="w-4 h-4" />

@@ -53,14 +53,14 @@ export function ProdiDashboard() {
         <div className="relative z-10 flex flex-wrap items-center gap-2.5 shrink-0">
           <Link
             to="/prodi/calendar"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition"
           >
-            <CalendarDays className="w-4 h-4 text-emerald-400" />
+            <CalendarDays className="w-4 h-4 text-amber-300" />
             Kalender Bus
           </Link>
           <Link
             to="/prodi/reservations/new"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0A1128] text-xs font-extrabold shadow-lg shadow-emerald-500/25 transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl polinela-gold-btn text-xs font-extrabold transition"
           >
             <FilePlus2 className="w-4 h-4" />
             Ajukan Reservasi

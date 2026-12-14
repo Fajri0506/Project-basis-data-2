@@ -224,7 +224,7 @@ export function ProdiReservationDetailPage() {
               Status Bentrok Jadwal terhadap Program Studi Lain
             </h3>
             <span className="text-xs text-slate-500">
-              Evaluasi otomatis sistem anti-bentrok (+buffer 60 mnt)
+              Evaluasi otomatis ketersediaan jadwal (+buffer 60 mnt)
             </span>
           </div>
 

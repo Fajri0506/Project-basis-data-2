@@ -168,8 +168,8 @@ export function ReportsView({ title = 'Laporan & Ekspor Data' }: { title?: strin
                 <BarChart data={summary?.byMonth || []}>
                   <defs>
                     <linearGradient id="repEmeraldGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#10b981" />
-                      <stop offset="100%" stopColor="#059669" />
+                      <stop offset="0%" stopColor="#0a6ed1" />
+                      <stop offset="100%" stopColor="#00356b" />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -202,8 +202,8 @@ export function ReportsView({ title = 'Laporan & Ekspor Data' }: { title?: strin
                 >
                   <defs>
                     <linearGradient id="repNavyGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#1e3a8a" />
-                      <stop offset="100%" stopColor="#0a1128" />
+                      <stop offset="0%" stopColor="#f5b301" />
+                      <stop offset="100%" stopColor="#d97706" />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />

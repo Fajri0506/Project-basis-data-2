@@ -5,6 +5,7 @@ import authRoutes from './auth.routes';
 import masterRoutes from './master.routes';
 import fleetRoutes from './fleet.routes';
 import reservationRoutes from './reservation.routes';
+import enterpriseRoutes from './enterprise.routes';
 
 const router = Router();
 
@@ -23,5 +24,6 @@ router.use('/auth', authRoutes);
 router.use('/', masterRoutes);
 router.use('/', fleetRoutes);
 router.use('/', reservationRoutes);
+router.use('/enterprise', enterpriseRoutes);
 
 export default router;

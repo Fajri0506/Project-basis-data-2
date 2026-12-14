@@ -2,12 +2,19 @@ import crypto from 'crypto';
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { UserRole } from '@prisma/client';
+import { NotificationType, UserRole } from '@prisma/client';
 import { env } from '../config/env';
 import { prisma } from '../config/prisma';
 import { loginSchema, registerSchema, updateProfileSchema } from '../validators/auth.validator';
 import { BadRequestError, ForbiddenError, UnauthorizedError } from '../utils/errors';
 import { createAuditLog } from '../utils/audit';
+import {
+  CURRENT_ENCRYPTION_KEY_VERSION,
+  encryptField,
+  generateOtpCode,
+  sha256,
+  validatePasswordPolicy,
+} from '../utils/crypto';
 
 function getCookieOptions() {
   const isProd = env.NODE_ENV === 'production';
@@ -22,6 +29,15 @@ function getCookieOptions() {
 
 export async function login(req: Request, res: Response): Promise<void> {
   const parsed = loginSchema.parse(req.body);
+  const otpCode = typeof req.body.otpCode === 'string' ? req.body.otpCode.trim() : undefined;
+  const userAgent = (req.get('user-agent') || 'Unknown Browser').slice(0, 255);
+  const deviceName = userAgent.includes('Mobile')
+    ? 'Perangkat Mobile'
+    : userAgent.includes('Edg')
+      ? 'Microsoft Edge (Desktop)'
+      : userAgent.includes('Chrome')
+        ? 'Google Chrome (Desktop)'
+        : 'Perangkat Web';
 
   const user = await prisma.user.findFirst({
     where: { email: parsed.email, deletedAt: null },
@@ -38,11 +54,73 @@ export async function login(req: Request, res: Response): Promise<void> {
   });
 
   if (!user) {
+    await prisma.loginHistory.create({
+      data: {
+        emailAttempted: parsed.email,
+        ipAddress: req.ip || null,
+        userAgent,
+        deviceName,
+        success: false,
+        failureReason: 'INVALID_CREDENTIALS',
+      },
+    });
     throw new UnauthorizedError('Email atau kata sandi salah');
+  }
+
+  // F05: Cek penguncian sementara akibat percobaan gagal berulang
+  if (user.lockedUntil && user.lockedUntil > new Date()) {
+    const remainingMin = Math.ceil((user.lockedUntil.getTime() - Date.now()) / 60000);
+    await prisma.loginHistory.create({
+      data: {
+        userId: user.id,
+        emailAttempted: parsed.email,
+        ipAddress: req.ip || null,
+        userAgent,
+        deviceName,
+        success: false,
+        failureReason: 'ACCOUNT_LOCKED',
+      },
+    });
+    throw new ForbiddenError(
+      `Akun terkunci sementara karena 5 kali percobaan gagal. Coba lagi dalam ${remainingMin} menit.`
+    );
   }
 
   const passwordValid = await bcrypt.compare(parsed.password, user.passwordHash);
   if (!passwordValid) {
+    const nextFails = (user.lockedUntil && user.lockedUntil <= new Date() ? 0 : user.failedLoginAttempts) + 1;
+    const shouldLock = nextFails >= 5;
+    await prisma.user.update({
+      where: { id: user.id },
+      data: {
+        failedLoginAttempts: nextFails,
+        lockedUntil: shouldLock ? new Date(Date.now() + 15 * 60 * 1000) : null,
+      },
+    });
+    await prisma.loginHistory.create({
+      data: {
+        userId: user.id,
+        emailAttempted: parsed.email,
+        ipAddress: req.ip || null,
+        userAgent,
+        deviceName,
+        success: false,
+        failureReason: shouldLock ? 'LOCKED_AFTER_5_FAILS' : 'INVALID_CREDENTIALS',
+      },
+    });
+    if (shouldLock) {
+      await createAuditLog({
+        userId: user.id,
+        tenantId: user.tenantId,
+        action: 'SUSPICIOUS_BRUTE_FORCE_LOCKOUT',
+        entityType: 'USER',
+        entityId: user.id,
+        newValues: { failedAttempts: nextFails },
+        ipAddress: req.ip,
+        userAgent,
+        isSuspicious: true,
+      });
+    }
     throw new UnauthorizedError('Email atau kata sandi salah');
   }
 
@@ -54,6 +132,56 @@ export async function login(req: Request, res: Response): Promise<void> {
     if (!user.tenant || user.tenant.deletedAt || user.tenant.status !== 'ACTIVE') {
       throw new ForbiddenError('Tenant Program Studi Anda sedang tidak aktif');
     }
+  }
+
+  // F10: Verifikasi dua langkah (OTP sekali pakai berbatas waktu)
+  if (user.twoFactorEnabled) {
+    if (!otpCode) {
+      const code = generateOtpCode();
+      await prisma.authToken.create({
+        data: {
+          userId: user.id,
+          purpose: 'OTP_2FA',
+          tokenHash: sha256(code),
+          expiresAt: new Date(Date.now() + 5 * 60 * 1000),
+        },
+      });
+      await prisma.emailOutbox.create({
+        data: {
+          recipientEmail: user.email,
+          subject: 'Kode Verifikasi 2FA BusTrip Polinela',
+          body: `Kode OTP Anda adalah ${code}. Berlaku selama 5 menit dan hanya dapat dipakai satu kali.`,
+          status: 'SENT',
+          sentAt: new Date(),
+        },
+      });
+      res.status(200).json({
+        success: true,
+        message: 'Masukkan kode verifikasi 6 digit (2FA) yang telah dikirim',
+        data: {
+          requires2FA: true,
+          ...(env.NODE_ENV !== 'production' ? { devOtpPreview: code } : {}),
+        },
+      });
+      return;
+    }
+
+    const tokenRow = await prisma.authToken.findFirst({
+      where: {
+        userId: user.id,
+        purpose: 'OTP_2FA',
+        tokenHash: sha256(otpCode),
+        usedAt: null,
+        expiresAt: { gt: new Date() },
+      },
+    });
+    if (!tokenRow) {
+      throw new UnauthorizedError('Kode verifikasi 2FA tidak valid atau sudah kedaluwarsa');
+    }
+    await prisma.authToken.update({
+      where: { id: tokenRow.id },
+      data: { usedAt: new Date() },
+    });
   }
 
   const csrfToken = crypto.randomBytes(24).toString('hex');
@@ -68,10 +196,51 @@ export async function login(req: Request, res: Response): Promise<void> {
     { expiresIn: '24h' }
   );
 
-  await prisma.user.update({
-    where: { id: user.id },
-    data: { lastLoginAt: new Date() },
+  // Cek apakah perangkat baru untuk notifikasi keamanan (F108)
+  const existingDevice = await prisma.userSession.findFirst({
+    where: { userId: user.id, deviceName },
+    select: { id: true },
   });
+
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: user.id },
+      data: { lastLoginAt: new Date(), failedLoginAttempts: 0, lockedUntil: null },
+    }),
+    prisma.userSession.create({
+      data: {
+        userId: user.id,
+        tokenHash: sha256(accessToken),
+        ipAddress: req.ip || null,
+        userAgent,
+        deviceName,
+        isTrusted: Boolean(existingDevice),
+        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+      },
+    }),
+    prisma.loginHistory.create({
+      data: {
+        userId: user.id,
+        emailAttempted: parsed.email,
+        ipAddress: req.ip || null,
+        userAgent,
+        deviceName,
+        success: true,
+      },
+    }),
+  ]);
+
+  if (!existingDevice) {
+    await prisma.notification.create({
+      data: {
+        userId: user.id,
+        tenantId: user.tenantId,
+        type: NotificationType.SYSTEM,
+        title: 'Aktivitas Masuk dari Perangkat Baru',
+        message: `Akun Anda baru saja masuk melalui ${deviceName} (${req.ip || 'localhost'}).`,
+      },
+    });
+  }
 
   await createAuditLog({
     userId: user.id,
@@ -80,7 +249,7 @@ export async function login(req: Request, res: Response): Promise<void> {
     entityType: 'USER',
     entityId: user.id,
     ipAddress: req.ip,
-    userAgent: req.get('user-agent'),
+    userAgent,
   });
 
   res.cookie('access_token', accessToken, getCookieOptions());

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="polinelaBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A6ED1" />
+      <stop offset="55%" stop-color="#0054A6" />
+      <stop offset="100%" stop-color="#002855" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded Royal Blue Base with Gold Border -->
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#polinelaBlue)" stroke="#F5B301" stroke-width="3" />
+  <!-- Bus Icon (White) -->
+  <g transform="translate(8, 9)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="4" width="28" height="24" rx="5" fill="rgba(255,255,255,0.1)" />
+    <line x1="4" y1="16" x2="32" y2="16" />
+    <line x1="18" y1="4" x2="18" y2="16" />
+    <circle cx="10" cy="22" r="1.8" fill="#FDE047" stroke="none" />
+    <circle cx="26" cy="22" r="1.8" fill="#FDE047" stroke="none" />
+    <path d="M8 28v3.5M28 28v3.5" />
+  </g>
+  <!-- Polinela Crest Badge (Bottom-Right) -->
+  <circle cx="46" cy="46" r="14" fill="#FFFFFF" stroke="#F5B301" stroke-width="2.5" />
+  <image href="/logo-polinela.png" x="34.5" y="34.5" width="23" height="23" preserveAspectRatio="xMidYMid meet" />
+</svg>

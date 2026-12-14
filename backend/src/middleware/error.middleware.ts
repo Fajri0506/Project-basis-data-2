@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import multer from 'multer';
 import { ZodError } from 'zod';
 import { AppError } from '../utils/errors';
+import { logStructuredError } from '../utils/audit';
 
 export function notFoundHandler(_req: Request, res: Response): void {
   res.status(404).json({
@@ -14,7 +15,7 @@ export function notFoundHandler(_req: Request, res: Response): void {
 
 export function errorHandler(
   err: unknown,
-  _req: Request,
+  req: Request,
   res: Response,
   _next: NextFunction
 ): void {
@@ -75,6 +76,16 @@ export function errorHandler(
   }
 
   console.error('[Unhandled Error]', err);
+  const message = err instanceof Error ? err.message : String(err);
+  const stack = err instanceof Error ? err.stack : null;
+  void logStructuredError({
+    level: 'CRITICAL',
+    code: 'INTERNAL_SERVER_ERROR',
+    message,
+    stackTrace: stack,
+    endpoint: `${req.method} ${req.originalUrl}`,
+    userId: req.user?.id ?? null,
+  });
   res.status(500).json({
     success: false,
     code: 'INTERNAL_SERVER_ERROR',

@@ -9,9 +9,13 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push --accept-data-loss",
     "prisma:migrate": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
     "prisma:seed": "tsx prisma/seed.ts",
+    "db:enterprise-sql": "tsx prisma/apply-enterprise-sql.ts",
+    "db:seed-enterprise": "tsx prisma/seed-enterprise.ts",
+    "db:setup": "prisma generate && prisma db push --accept-data-loss && tsx prisma/apply-enterprise-sql.ts && tsx prisma/seed.ts && tsx prisma/seed-enterprise.ts",
     "test": "vitest run"
   },
   "dependencies": {

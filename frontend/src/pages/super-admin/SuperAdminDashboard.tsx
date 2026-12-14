@@ -53,7 +53,7 @@ export function SuperAdminDashboard() {
           <div className="flex flex-wrap gap-2.5 shrink-0">
             <Link
               to="/super-admin/tenants"
-              className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0A1128] text-xs font-extrabold shadow-lg shadow-emerald-500/25 transition"
+              className="px-4 py-2.5 rounded-xl polinela-gold-btn text-xs font-extrabold transition"
             >
               Onboarding Tenant
             </Link>
@@ -101,8 +101,8 @@ export function SuperAdminDashboard() {
         <div className="saas-card rounded-2xl p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-extrabold text-[#0A1128]">Statistik Penggunaan Bus</h3>
-            <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
-              Emerald Metrics
+            <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full">
+              Armada Polinela
             </span>
           </div>
           <div className="h-64">
@@ -110,8 +110,8 @@ export function SuperAdminDashboard() {
               <BarChart data={data?.busUsageChart || []}>
                 <defs>
                   <linearGradient id="saEmeraldBar" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#10b981" />
-                    <stop offset="100%" stopColor="#047857" />
+                    <stop offset="0%" stopColor="#0a6ed1" />
+                    <stop offset="100%" stopColor="#00356b" />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -143,8 +143,8 @@ export function SuperAdminDashboard() {
               <BarChart data={data?.tenantUsageChart || []}>
                 <defs>
                   <linearGradient id="saNavyBar" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#1e3a8a" />
-                    <stop offset="100%" stopColor="#0a1128" />
+                    <stop offset="0%" stopColor="#f5b301" />
+                    <stop offset="100%" stopColor="#d97706" />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />

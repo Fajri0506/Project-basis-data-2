@@ -12,8 +12,8 @@ const STATUS_MAP: Record<
   },
   APPROVED: {
     label: 'Disetujui',
-    className: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    dotClass: 'bg-emerald-500',
+    className: 'bg-green-50 text-green-800 border-green-200',
+    dotClass: 'bg-green-600',
   },
   REJECTED: {
     label: 'Ditolak',
@@ -39,8 +39,8 @@ const STATUS_MAP: Record<
 
   ACTIVE: {
     label: 'Aktif',
-    className: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    dotClass: 'bg-emerald-500',
+    className: 'bg-green-50 text-green-800 border-green-200',
+    dotClass: 'bg-green-600',
   },
   INACTIVE: {
     label: 'Tidak Aktif',
@@ -66,8 +66,8 @@ const STATUS_MAP: Record<
 
   AVAILABLE: {
     label: 'Tersedia',
-    className: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    dotClass: 'bg-emerald-500',
+    className: 'bg-green-50 text-green-800 border-green-200',
+    dotClass: 'bg-green-600',
   },
   ON_DUTY: {
     label: 'Sedang Bertugas',
@@ -100,8 +100,8 @@ const STATUS_MAP: Record<
   },
   READY: {
     label: 'Siap Berangkat',
-    className: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    dotClass: 'bg-emerald-500',
+    className: 'bg-green-50 text-green-800 border-green-200',
+    dotClass: 'bg-green-600',
   },
   DEPARTED: {
     label: 'Dalam Perjalanan',
@@ -125,10 +125,10 @@ export function StatusBadge({ status }: { status: string }) {
   };
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap ${cfg.className}`}
+      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-tight border shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] whitespace-nowrap ${cfg.className}`}
     >
       <span
-        className={`w-1.5 h-1.5 rounded-full ${cfg.dotClass} ${cfg.pulse ? 'animate-pulse' : ''}`}
+        className={`w-1.5 h-1.5 rounded-full ring-2 ring-current/15 ${cfg.dotClass} ${cfg.pulse ? 'animate-pulse' : ''}`}
       />
       {cfg.label}
     </span>

@@ -44,6 +44,12 @@ app.use('/uploads', express.static(env.UPLOAD_DIR));
 
 app.use('/api/v1', apiV1Routes);
 
+// F139: Versi API v2 berjalan berdampingan tanpa merusak klien v1
+app.use('/api/v2', (req, res, next) => {
+  res.setHeader('X-API-Version', 'v2');
+  next();
+}, apiV1Routes);
+
 app.use(notFoundHandler);
 app.use(errorHandler);
 

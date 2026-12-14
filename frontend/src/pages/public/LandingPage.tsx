@@ -44,44 +44,48 @@ export function LandingPage() {
 
   return (
     <div>
-      {/* Dark Navy + Emerald Hero */}
-      <section className="relative overflow-hidden bg-[#0A1128] text-white py-20 lg:py-28 bg-grid-dark">
-        <div className="pointer-events-none absolute -top-28 left-1/4 w-[520px] h-[520px] rounded-full bg-emerald-500/20 blur-[130px]" />
-        <div className="pointer-events-none absolute -bottom-24 right-1/5 w-[420px] h-[420px] rounded-full bg-emerald-600/15 blur-[120px]" />
+      {/* Polinela Institutional Royal Blue & Golden Crest Hero */}
+      <section className="relative overflow-hidden polinela-hero-bg text-white py-20 lg:py-28 border-b-2 border-amber-400/60">
+        <div className="pointer-events-none absolute -top-32 left-1/4 w-[580px] h-[580px] rounded-full bg-[#0A6ED1]/25 blur-[140px]" />
+        <div className="pointer-events-none absolute -bottom-28 right-1/5 w-[460px] h-[460px] rounded-full bg-amber-400/15 blur-[130px]" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full emerald-pill text-xs font-bold mb-6">
-              <Sparkles className="w-3.5 h-3.5" />
-              Sistem Multi-Tenant Politeknik Negeri Lampung
+            <div className="inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full emerald-pill text-xs font-bold mb-6">
+              <img
+                src="/logo-bustrip-polinela.png"
+                alt="Logo BusTrip Polinela"
+                className="w-6 h-6 object-contain drop-shadow"
+              />
+              Sistem Multi-Tenant Resmi Politeknik Negeri Lampung
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white drop-shadow-sm">
               Reservasi Bus Kampus{' '}
-              <span className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300 bg-clip-text text-transparent">
-                Cepat, Aman & Anti Bentrok
+              <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
+                Cepat, Aman & Terjadwal
               </span>
             </h1>
 
-            <p className="mt-6 text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            <p className="mt-6 text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl">
               Platform SaaS terpusat untuk pemesanan armada bus kegiatan field trip, kunjungan
               industri, dan praktik lapangan program studi di Politeknik Negeri Lampung dengan
               penguncian jadwal otomatis berbasis transaksi database.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#0A1128] font-extrabold text-sm shadow-lg shadow-emerald-500/30 transition"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl polinela-gold-btn font-extrabold text-sm transition-all"
               >
                 Masuk Portal Reservasi
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                to="/panduan"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm backdrop-blur transition"
+                to="/register"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#06152E]/65 hover:bg-[#06152E]/85 border border-white/35 text-white font-bold text-sm backdrop-blur-md shadow-md transition-all"
               >
-                Pelajari Alur Sistem
+                Daftarkan Program Studi
               </Link>
             </div>
 
@@ -94,16 +98,16 @@ export function LandingPage() {
                 ].map((st) => (
                   <div
                     key={st.label}
-                    className="p-4 rounded-2xl bg-[#111C38]/90 border border-white/10 backdrop-blur"
+                    className="p-4 rounded-2xl bg-[#061A3A]/85 border border-amber-400/20 backdrop-blur shadow-lg"
                   >
                     <p
                       className={`text-2xl sm:text-3xl font-extrabold ${
-                        st.accent ? 'text-emerald-400' : 'text-white'
+                        st.accent ? 'text-amber-300' : 'text-white'
                       }`}
                     >
                       {st.value}
                     </p>
-                    <p className="text-[11px] font-medium text-slate-400 mt-1">{st.label}</p>
+                    <p className="text-[11px] font-medium text-slate-300 mt-1">{st.label}</p>
                   </div>
                 ))}
               </div>
@@ -120,20 +124,20 @@ export function LandingPage() {
               capacity={45}
             />
 
-            <div className="rounded-3xl bg-[#111C38]/90 border border-white/10 p-5 sm:p-6 shadow-2xl backdrop-blur-xl">
+            <div className="rounded-3xl bg-[#071B3B]/90 border border-amber-400/25 p-5 sm:p-6 shadow-2xl backdrop-blur-xl">
               <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow">
-                    <Layers className="w-4 h-4 text-white" />
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 flex items-center justify-center shadow">
+                    <Layers className="w-4 h-4 text-[#06152E]" />
                   </div>
                   <div>
                     <p className="text-xs font-bold text-white">Arsitektur Terintegrasi</p>
-                    <p className="text-[10px] text-slate-400">4 Role &bull; 1 Database Terisolasi</p>
+                    <p className="text-[10px] text-slate-300">4 Role &bull; 1 Database Terisolasi</p>
                   </div>
                 </div>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full emerald-pill text-[10px] font-bold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Anti Double Booking
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                  Validasi Jadwal Ketat
                 </span>
               </div>
 
@@ -145,7 +149,7 @@ export function LandingPage() {
                     icon: Lock,
                   },
                   {
-                    title: 'Anti Bentrok Interval Setengah Terbuka',
+                    title: 'Validasi Konflik Jadwal Otomatis',
                     desc: 'Validasi startA < endB && endA > startB dengan lock baris InnoDB.',
                     icon: CalendarCheck,
                   },
@@ -159,14 +163,14 @@ export function LandingPage() {
                   return (
                     <div
                       key={item.title}
-                      className="flex items-center gap-3 p-2.5 rounded-xl bg-[#0A1128]/70 border border-white/[0.08]"
+                      className="flex items-center gap-3 p-2.5 rounded-xl bg-[#06152E]/75 border border-white/[0.09]"
                     >
-                      <div className="p-2 rounded-lg bg-emerald-500/15 text-emerald-400 shrink-0">
+                      <div className="p-2 rounded-lg bg-amber-400/15 text-amber-300 shrink-0">
                         <Icon className="w-3.5 h-3.5" />
                       </div>
                       <div>
                         <h3 className="text-xs font-bold text-white">{item.title}</h3>
-                        <p className="text-[10px] text-slate-400 leading-snug">{item.desc}</p>
+                        <p className="text-[10px] text-slate-300/80 leading-snug">{item.desc}</p>
                       </div>
                     </div>
                   );
@@ -203,7 +207,7 @@ export function LandingPage() {
               {data.fleet.map((bus) => (
                 <div
                   key={bus.id}
-                  className="group saas-card rounded-2xl p-5 hover:shadow-xl hover:border-emerald-300 hover:-translate-y-1 transition-all flex flex-col justify-between space-y-4"
+                  className="group saas-card saas-card-interactive rounded-3xl p-5 flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
