@@ -5,9 +5,9 @@ import { prisma } from './config/prisma';
 async function bootstrap() {
   try {
     await prisma.$connect();
-    console.log('Koneksi database MySQL (Prisma) berhasil.');
+    console.log('Koneksi database PostgreSQL / Neon (Prisma) berhasil.');
   } catch (err) {
-    console.error('Gagal terhubung ke MySQL:', err);
+    console.error('Gagal terhubung ke database PostgreSQL:', err);
   }
 
   app.listen(env.PORT, () => {

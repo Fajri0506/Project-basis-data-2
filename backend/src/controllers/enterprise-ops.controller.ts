@@ -211,17 +211,17 @@ export async function exportMasterData(req: Request, res: Response): Promise<voi
   res.json({ success: true, data: records });
 }
 
-// F94: Kueri rekursif CTE untuk pohon hierarki jurusan/unit
+// F94: Kueri rekursif CTE untuk pohon hierarki jurusan/unit (PostgreSQL)
 export async function getDepartmentHierarchyTree(_req: Request, res: Response): Promise<void> {
   const tree = await prisma.$queryRawUnsafe<
     Array<{ id: number; code: string; name: string; parent_id: number | null; depth: number; path: string }>
   >(`
     WITH RECURSIVE dept_tree AS (
-      SELECT id, code, name, parent_id, 0 AS depth, CAST(code AS CHAR(255)) AS path
+      SELECT id, code, name, parent_id, 0 AS depth, code::TEXT AS path
       FROM departments
       WHERE parent_id IS NULL AND deleted_at IS NULL
       UNION ALL
-      SELECT d.id, d.code, d.name, d.parent_id, dt.depth + 1, CONCAT(dt.path, ' > ', d.code)
+      SELECT d.id, d.code, d.name, d.parent_id, dt.depth + 1, dt.path || ' > ' || d.code
       FROM departments d
       INNER JOIN dept_tree dt ON d.parent_id = dt.id
       WHERE d.deleted_at IS NULL AND dt.depth < 10
@@ -299,8 +299,9 @@ export async function listOverdueReservations(req: Request, res: Response): Prom
 }
 
 export async function runOverdueCursorBatch(_req: Request, res: Response): Promise<void> {
-  await prisma.$executeRawUnsafe('CALL sp_flag_overdue_reservations_cursor(@flagged)');
-  const rows = await prisma.$queryRawUnsafe<Array<{ flagged: number }>>('SELECT @flagged AS flagged');
+  const rows = await prisma.$queryRawUnsafe<Array<{ flagged: number }>>(
+    'SELECT fn_flag_overdue_reservations_cursor() AS flagged'
+  );
   const flaggedCount = Number(rows[0]?.flagged || 0);
   res.json({
     success: true,
@@ -740,7 +741,7 @@ export async function getSystemHealthStatus(_req: Request, res: Response): Promi
 
   try {
     const rows = await prisma.$queryRawUnsafe<Array<{ cnt: bigint }>>(
-      'SELECT COUNT(*) AS cnt FROM information_schema.tables WHERE table_schema = DATABASE()'
+      "SELECT COUNT(*) AS cnt FROM information_schema.tables WHERE table_schema = 'public'"
     );
     dbConnected = true;
     tableCount = Number(rows[0]?.cnt || 0);
@@ -792,6 +793,7 @@ export async function fulltextSearchReservations(req: Request, res: Response): P
   const user = req.user!;
   const isProdi = user.role === UserRole.PRODI_ADMIN && user.tenantId;
 
+  const likePattern = `%${q}%`;
   const rows = isProdi
     ? await prisma.$queryRaw<
         Array<{
@@ -804,10 +806,18 @@ export async function fulltextSearchReservations(req: Request, res: Response): P
         }>
       >`
         SELECT id, reservation_code, activity_name, destination, status,
-               MATCH(activity_name, destination, description) AGAINST(${q} IN NATURAL LANGUAGE MODE) AS relevance
+               ts_rank(
+                 to_tsvector('simple', COALESCE(activity_name, '') || ' ' || COALESCE(destination, '') || ' ' || COALESCE(description, '')),
+                 plainto_tsquery('simple', ${q})
+               )::FLOAT8 AS relevance
         FROM reservations
         WHERE deleted_at IS NULL AND tenant_id = ${user.tenantId}
-          AND MATCH(activity_name, destination, description) AGAINST(${q} IN NATURAL LANGUAGE MODE)
+          AND (
+            to_tsvector('simple', COALESCE(activity_name, '') || ' ' || COALESCE(destination, '') || ' ' || COALESCE(description, ''))
+            @@ plainto_tsquery('simple', ${q})
+            OR activity_name ILIKE ${likePattern}
+            OR destination ILIKE ${likePattern}
+          )
         ORDER BY relevance DESC
         LIMIT 25
       `
@@ -822,10 +832,18 @@ export async function fulltextSearchReservations(req: Request, res: Response): P
         }>
       >`
         SELECT id, reservation_code, activity_name, destination, status,
-               MATCH(activity_name, destination, description) AGAINST(${q} IN NATURAL LANGUAGE MODE) AS relevance
+               ts_rank(
+                 to_tsvector('simple', COALESCE(activity_name, '') || ' ' || COALESCE(destination, '') || ' ' || COALESCE(description, '')),
+                 plainto_tsquery('simple', ${q})
+               )::FLOAT8 AS relevance
         FROM reservations
         WHERE deleted_at IS NULL
-          AND MATCH(activity_name, destination, description) AGAINST(${q} IN NATURAL LANGUAGE MODE)
+          AND (
+            to_tsvector('simple', COALESCE(activity_name, '') || ' ' || COALESCE(destination, '') || ' ' || COALESCE(description, ''))
+            @@ plainto_tsquery('simple', ${q})
+            OR activity_name ILIKE ${likePattern}
+            OR destination ILIKE ${likePattern}
+          )
         ORDER BY relevance DESC
         LIMIT 25
       `;

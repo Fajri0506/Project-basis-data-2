@@ -1,69 +1,47 @@
 import React from 'react';
+import { Bus } from 'lucide-react';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   variant?: 'light' | 'dark';
-  showCrestBadge?: boolean;
   className?: string;
 }
 
 /**
- * Emblem Resmi BusTrip Polinela:
- * Perisai segi-lima Biru Royal & Emas Polinela yang memadukan Bus Kampus Eksekutif,
- * Roda Gigi Politeknik, Buku & Obor Akademik + Lambang Polinela.
+ * Logo BusTrip Polinela: Ikon Bus bersih & elegan dengan warna Biru Royal & aksen Emas Polinela
  */
-export function BrandLogo({
-  size = 'md',
-  variant = 'light',
-  showCrestBadge = true,
-  className = '',
-}: BrandLogoProps) {
+export function BrandLogo({ size = 'md', variant = 'light', className = '' }: BrandLogoProps) {
   const dims = {
     sm: {
-      wrap: 'w-10 h-10',
-      badge: 'w-4 h-4 -bottom-0.5 -right-0.5 p-[1px]',
+      box: 'w-9 h-9 rounded-xl',
+      icon: 'w-[18px] h-[18px]',
     },
     md: {
-      wrap: 'w-12 h-12',
-      badge: 'w-[19px] h-[19px] -bottom-0.5 -right-0.5 p-[1.5px]',
+      box: 'w-10 h-10 rounded-2xl',
+      icon: 'w-5 h-5',
     },
     lg: {
-      wrap: 'w-14 h-14',
-      badge: 'w-[22px] h-[22px] -bottom-0.5 -right-0.5 p-[1.5px]',
+      box: 'w-12 h-12 rounded-2xl',
+      icon: 'w-6 h-6',
     },
     xl: {
-      wrap: 'w-20 h-20',
-      badge: 'w-7 h-7 -bottom-1 -right-1 p-[2px]',
+      box: 'w-16 h-16 rounded-3xl',
+      icon: 'w-8 h-8',
     },
   }[size];
 
-  const glowClass =
+  const boxStyle =
     variant === 'dark'
-      ? 'drop-shadow-[0_4px_12px_rgba(245,179,1,0.28)]'
-      : 'drop-shadow-[0_4px_10px_rgba(0,53,107,0.22)]';
+      ? 'bg-gradient-to-br from-[#0A6ED1] via-[#0054A6] to-[#002855] ring-1 ring-amber-400/55 shadow-lg shadow-black/30'
+      : 'bg-gradient-to-br from-[#0A6ED1] via-[#0054A6] to-[#00356B] ring-1 ring-[#0054A6]/25 shadow-md shadow-[#0054A6]/25';
 
   return (
     <div
-      className={`relative shrink-0 inline-flex items-center justify-center select-none transition-transform duration-200 group-hover:scale-105 ${dims.wrap} ${className}`}
+      className={`relative shrink-0 inline-flex items-center justify-center text-white select-none transition-transform duration-200 group-hover:scale-105 ${dims.box} ${boxStyle} ${className}`}
     >
-      <img
-        src="/logo-bustrip-polinela.png"
-        alt="Logo BusTrip Polinela"
-        className={`w-full h-full object-contain ${glowClass}`}
-      />
-
-      {showCrestBadge && (
-        <span
-          title="Politeknik Negeri Lampung"
-          className={`absolute ${dims.badge} rounded-full bg-white ring-[1.5px] ring-amber-400 shadow-md flex items-center justify-center overflow-hidden`}
-        >
-          <img
-            src="/logo-polinela.png"
-            alt="Lambang Polinela"
-            className="w-full h-full object-contain"
-          />
-        </span>
-      )}
+      {/* Top golden highlight accent */}
+      <span className="pointer-events-none absolute inset-x-2 top-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-amber-300/90 to-transparent" />
+      <Bus className={`${dims.icon} text-white drop-shadow-sm`} />
     </div>
   );
 }

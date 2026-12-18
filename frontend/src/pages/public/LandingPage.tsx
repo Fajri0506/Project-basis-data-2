@@ -51,12 +51,8 @@ export function LandingPage() {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full emerald-pill text-xs font-bold mb-6">
-              <img
-                src="/logo-bustrip-polinela.png"
-                alt="Logo BusTrip Polinela"
-                className="w-6 h-6 object-contain drop-shadow"
-              />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full emerald-pill text-xs font-bold mb-6">
+              <Bus className="w-4 h-4 text-amber-300" />
               Sistem Multi-Tenant Resmi Politeknik Negeri Lampung
             </div>
 
